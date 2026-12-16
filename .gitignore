@@ -1,1 +1,13 @@
-.venv
+# Environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Secrets & local runtime files
+.env
+logs/*.log
