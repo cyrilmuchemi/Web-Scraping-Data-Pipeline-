@@ -1,13 +1,34 @@
-# Environments & caches
+# Virtual environments
 .venv/
 venv/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Allow the example configuration
+!.env.example
+
+# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs
+logs/*
+!logs/.gitkeep
+*.log
+
+# Build artifacts
 build/
 dist/
-.pytest_cache/
 
-# Secrets & local runtime files
-.env
-logs/*.log
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store

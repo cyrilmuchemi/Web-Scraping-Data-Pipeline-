@@ -1,7 +1,0 @@
-README.md
-pyproject.toml
-src/scraper_pipeline.egg-info/PKG-INFO
-src/scraper_pipeline.egg-info/SOURCES.txt
-src/scraper_pipeline.egg-info/dependency_links.txt
-src/scraper_pipeline.egg-info/requires.txt
-src/scraper_pipeline.egg-info/top_level.txt

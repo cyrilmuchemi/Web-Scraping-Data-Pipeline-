@@ -1,3 +1,7 @@
+from typing import Literal
+
+FetchFailureType = Literal["connection", "timeout", "http_status", "unexpected"]
+
 class PipelineError(Exception):
     """Base exception for all data pipeline errors."""
 
@@ -20,3 +24,18 @@ class TransformError(PipelineError):
 
 class StorageError(PipelineError):
     """Raised when database connection, transaction, or upsert operations fail."""
+
+class FetchError(PipelineError):
+    """Raised when an HTTP request fails due to network, timeout, status, or unexpected errors."""
+
+    def __init__(
+            self,
+            message: str,
+            url: str | None = None,
+            status_code: int | None = None,
+            error_type: FetchFailureType = "unexpected"
+        ) -> None:
+        super().__init__(message)
+        self.url = url
+        self.status_code = status_code
+        self.error_type = error_type
