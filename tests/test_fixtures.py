@@ -53,9 +53,18 @@ def test_ac03_product_detail_fixture_contains_expected_fields():
     assert soup.select_one(".product_main p.price_color") is not None
     assert soup.select_one(".product_main p.availability") is not None
     assert soup.select_one(".product_main p.star-rating") is not None
-    assert soup.select_one("#product_description") is not None
+    breadcrumb_text = " ".join(el.get_text(" ", strip=True) for el in soup.select("ul.breadcrumb li"))
     assert len(soup.select("ul.breadcrumb li")) >= 2
-    assert soup.select_one("article.product_page img") is not None
+    assert "Fiction" in breadcrumb_text
+
+    desc_heading = soup.select_one("#product_description")
+    assert desc_heading is not None
+    desc_para = desc_heading.find_next_sibling("p")
+    assert desc_para is not None and desc_para.get_text(strip=True)
+
+    detail_img = soup.select_one("article.product_page img")
+    assert detail_img is not None
+    assert (detail_img.get("src") or "").strip()
 
 
 def test_ac04_malformed_catalogue_has_missing_and_broken_fields():
